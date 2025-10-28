@@ -13,7 +13,7 @@ public class SecurityConfig {
         http
                 .csrf().disable()
                 .authorizeHttpRequests()
-                    .requestMatchers("/hello").permitAll()
+                    .requestMatchers("/hello", "/*").permitAll()
                     .anyRequest().authenticated()
                 .and()
                 .formLogin().disable();
